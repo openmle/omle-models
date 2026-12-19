@@ -1,9 +1,9 @@
 # OMLE Models
 
 A notebook collection of classical machine learning models in OMLE format.
-Each notebook contains the complete workflow: load data, train a pipeline,
-evaluate it, export to OMLE, inspect its interactive graph, and compare native and
-OMLE runtime predictions.
+Each notebook loads data, fits and evaluates a model, exports an OMLE file,
+displays its interactive graph and checks runtime predictions against the
+fitted model.
 
 ## Run locally
 
@@ -25,8 +25,9 @@ Restart the kernel after changing dependencies.
 
 ## Additional framework dependencies
 
-The base requirements cover the scikit-learn notebooks. For the other examples,
-install the matching requirements file in the same environment as your kernel:
+The base `requirements.txt` covers scikit-learn and statsmodels. For boosting
+and Spark, install the matching requirements file in the same environment as
+your kernel.
 
 ```sh
 # XGBoost and LightGBM
@@ -58,10 +59,13 @@ On macOS, LightGBM needs the OpenMP runtime (`brew install libomp`); see the
 | Binary classification | Breast Cancer Wisconsin | XGBoost | XGBClassifier | [Open notebook](notebooks/classification/breast-cancer/xgboost-classifier.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclassification%2Fbreast-cancer%2Fxgboost-classifier.omle) |
 | Binary classification | Breast Cancer Wisconsin | LightGBM | LGBMClassifier | [Open notebook](notebooks/classification/breast-cancer/lightgbm-classifier.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclassification%2Fbreast-cancer%2Flightgbm-classifier.omle) |
 | Binary classification | Breast Cancer Wisconsin | Spark ML | VectorAssembler + StandardScaler + LogisticRegression | [Open notebook](notebooks/classification/breast-cancer/spark-logistic-regression.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclassification%2Fbreast-cancer%2Fspark-logistic-regression.omle) |
+| Binary classification | Breast Cancer Wisconsin | statsmodels | Logit | [Open notebook](notebooks/classification/breast-cancer/statsmodels-logit.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclassification%2Fbreast-cancer%2Fstatsmodels-logit.omle) |
 | Multiclass classification | Iris | scikit-learn | RandomForestClassifier | [Open notebook](notebooks/classification/iris/sklearn-random-forest.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclassification%2Firis%2Fsklearn-random-forest.omle) |
 | Multiclass classification | Wine | scikit-learn | StandardScaler + LogisticRegression | [Open notebook](notebooks/classification/wine/sklearn-logistic-regression.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclassification%2Fwine%2Fsklearn-logistic-regression.omle) |
 | Regression | Diabetes | scikit-learn | StandardScaler + Ridge | [Open notebook](notebooks/regression/diabetes/sklearn-ridge.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fregression%2Fdiabetes%2Fsklearn-ridge.omle) |
 | Regression | Diabetes | scikit-learn | RandomForestRegressor | [Open notebook](notebooks/regression/diabetes/sklearn-random-forest.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fregression%2Fdiabetes%2Fsklearn-random-forest.omle) |
+| Regression | Auto MPG | statsmodels | OLS with 95% confidence and prediction intervals | [Open notebook](notebooks/regression/auto-mpg/statsmodels-ols.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fregression%2Fauto-mpg%2Fstatsmodels-ols.omle) |
+| Count regression | Bike Sharing | statsmodels | Poisson GLM | [Open notebook](notebooks/regression/bike-sharing/statsmodels-poisson-glm.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fregression%2Fbike-sharing%2Fstatsmodels-poisson-glm.omle) |
 | Clustering | Synthetic blobs | scikit-learn | StandardScaler + KMeans | [Open notebook](notebooks/clustering/blobs/sklearn-kmeans.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclustering%2Fblobs%2Fsklearn-kmeans.omle) |
 | Binary classification (mixed types) | Titanic | scikit-learn | ColumnTransformer (SimpleImputer + StandardScaler, OneHotEncoder) + LogisticRegression | [Open notebook](notebooks/classification/titanic/sklearn-mixed-logistic-regression.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclassification%2Ftitanic%2Fsklearn-mixed-logistic-regression.omle) |
 | Binary classification (mixed types) | Adult Census Income | scikit-learn | ColumnTransformer (SimpleImputer + StandardScaler, OneHotEncoder) + LogisticRegression | [Open notebook](notebooks/classification/adult/sklearn-mixed-logistic-regression.ipynb) | [View model](https://openmle.github.io/playground/viewer.html?model=https%3A%2F%2Fgithub.com%2Fopenmle%2Fomle-models%2Fraw%2Frefs%2Fheads%2Fmain%2Fmodels%2Fclassification%2Fadult%2Fsklearn-mixed-logistic-regression.omle) |
@@ -76,6 +80,10 @@ Datasets are loaded through their library or original public source; no dataset
 copies are stored here. Each notebook documents attribution and licensing.
 External downloads should use stable versions and checksums, with caches excluded
 from Git.
+
+The statsmodels Logit example uses scikit-learn's bundled breast cancer data.
+Auto MPG and Bike Sharing download UCI archives on the first run and verify
+SHA-256 checksums before caching them under `.cache/uci/`.
 
 The scikit-learn Titanic, Adult, and Ames Housing examples use pinned OpenML
 dataset IDs and cache downloads in `.cache/openml/`. Spark notebooks download
@@ -97,10 +105,9 @@ locally; cluster deployments need source and model paths accessible to executors
 
 Notebooks locate the repository root from the working directory and write to
 `models/<task>/<dataset>/`. New recipes use `<recipe>-environment.json` so their
-run records do not overwrite each other. Generated models and environment reports are ignored
-by default. Small reviewed OMLE examples may be committed explicitly; complete
-collections can be distributed through GitHub Releases. Native framework model
-files are not required.
+run records do not overwrite each other. Git ignores the environment reports.
+The repository includes small reviewed OMLE files for the viewer links.
+Native framework model files are optional.
 
 Seeds and exact package versions are recorded by the example. This initial
 requirements file is not a lockfile; dependency versions can be pinned after
@@ -108,12 +115,15 @@ reviewing the first example in the intended environment.
 
 ## Verification
 
-Each notebook displays its held-out quality metrics and requires OMLE predictions
-to match its own native fitted model. Classification checks labels and probability
-columns; regression checks numeric predictions; clustering checks cluster IDs
-from the same fitted model. Structural OMLE validation and operator inspection
-precede the interactive viewer. All notebook outputs are cleared for Git; execute the cells to display results
-and the interactive viewer.
+Each notebook reports held-out quality metrics separately from OMLE verification.
+Classification checks labels and probabilities, regression checks numeric
+predictions and clustering checks cluster IDs. The statsmodels Logit notebook
+derives labels from the predicted probability of malignancy. Auto MPG also checks
+the standard error and both pairs of interval bounds against statsmodels.
+
+Each notebook inspects operators and validates the saved graph before opening
+the viewer. Run the cells locally to see results and interact with the graph.
+Notebook outputs are cleared for Git.
 
 The random-forest recipes use float32 feature inputs to match scikit-learn tree
 inference at split thresholds. Other recipes document their own preprocessing.

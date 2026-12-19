@@ -3,7 +3,10 @@ jupyterlab
 numpy
 pandas>=2.2
 scikit-learn>=1.6
-omle
-omle-convert
-omle-runtime
-omle-viewer
+statsmodels>=0.14
+mlxtend>=0.23
+openpyxl>=3.1.5
+omle>=0.6.0
+omle-convert>=0.6.0
+omle-runtime>=0.6.0
+omle-viewer>=0.6.0
